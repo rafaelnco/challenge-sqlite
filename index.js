@@ -16,19 +16,6 @@ db.serialize(() => {
 
 })
 
-app.get('/', async (req, res) => {
-
-  const result = await new Promise(resolve => {
-    db.all('SELECT rowid AS id, info FROM lorem', (err, data) => {
-      resolve(data)
-    })
-  })
-  res.send(result)
-})
-
-
-
-
 /**
  *  cadastrar um produto
  */
