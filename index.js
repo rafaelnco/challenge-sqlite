@@ -8,12 +8,8 @@ const db = new sqlite3.Database(':memory:')
 //db.close()
 
 db.serialize(() => {
-  db.run('CREATE TABLE lorem (info TEXT)')
-
   db.run("CREATE VIRTUAL TABLE produtos USING fts4(id INTEGER PRIMARY KEY, nome TEXT, estoque NUMBER, criacao DATE)")
   db.run("CREATE VIRTUAL TABLE clientes USING fts4(id INTEGER PRIMARY KEY, nome TEXT, email TEXT, criacao DATE)")
-
-
 })
 
 /**
